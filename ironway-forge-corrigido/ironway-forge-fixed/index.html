@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="IronWay Forge — Equipamentos premium para atletas que levam o treino a sério." />
+  <title>IronWay Forge — Equipamentos & Suplementos Premium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/sections.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+  <link rel="stylesheet" href="css/improvements.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+<!-- ===================== ANNOUNCEMENT BAR ===================== -->
+<div class="announcement-bar" id="announcementBar" role="banner">
+  FRETE GRÁTIS acima de R$399 · Use o código <strong>FORGE10</strong> para 10% OFF na primeira compra
+  <button class="announcement-bar__close" id="announcementClose" aria-label="Fechar aviso">&#x2715;</button>
+</div>
+
+<!-- ===================== NAVIGATION ===================== -->
+<nav class="nav" id="mainNav" role="navigation" aria-label="Navegação principal">
+  <div class="nav__inner">
+    <a href="#" class="nav__logo" aria-label="IronWay Forge - Início">
+      IRON<span>WAY</span> FORGE
+    </a>
+
+    <ul class="nav__links" role="list">
+      <li><a class="nav__link active" data-section="hero" data-scroll-to="hero">Início</a></li>
+      <li><a class="nav__link" data-section="productsSection" data-scroll-to="productsSection">Loja</a></li>
+      <li><a class="nav__link" data-scroll-to="featuredSection">Destaques</a></li>
+      <li><a class="nav__link" data-scroll-to="testimonialsSection">Avaliações</a></li>
+      <li><a class="nav__link nav__link--gold" data-section="premiumSection" data-scroll-to="premiumSection">Premium</a></li>
+    </ul>
+
+    <div class="nav__actions">
+      <button class="nav__icon-btn" id="searchToggle" aria-label="Buscar produtos" title="Buscar">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </button>
+      <button class="nav__icon-btn" id="adminToggle" aria-label="Painel Admin" title="Admin" style="display:none;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      </button>
+      <button class="nav__icon-btn" aria-label="Minha conta" title="Conta" id="accountBtn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+      <button class="nav__icon-btn" aria-label="Abrir carrinho" data-cart-open title="Carrinho">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span class="nav__cart-badge" style="display:none">0</span>
+      </button>
+      <button class="btn btn--primary btn--sm" data-scroll-to="premiumSection">Premium</button>
+      <button class="nav__hamburger" id="hamburger" aria-label="Menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="nav__mobile-menu" id="mobileMenu" role="menu">
+    <a class="nav__mobile-link" data-scroll-to="hero">Início</a>
+    <a class="nav__mobile-link" data-scroll-to="productsSection">Loja</a>
+    <a class="nav__mobile-link" data-scroll-to="featuredSection">Destaques</a>
+    <a class="nav__mobile-link" data-scroll-to="testimonialsSection">Avaliações</a>
+    <a class="nav__mobile-link nav__mobile-link--gold" data-scroll-to="premiumSection">Premium</a>
+    <div style="padding-top:1rem;">
+      <button class="btn btn--gold btn--full" data-scroll-to="premiumSection">Assinar Premium</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== SEARCH OVERLAY ===================== -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-overlay__inner">
+    <div class="search-overlay__bar">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="searchInput" placeholder="Buscar produtos, categorias..." autocomplete="off" />
+      <button id="searchClose" aria-label="Fechar busca">&#x2715;</button>
+    </div>
+    <div class="search-results" id="searchResults"></div>
+  </div>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="hero" aria-label="Seção principal">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="hero__grid" aria-hidden="true"></div>
+
+  <div class="hero__content">
+    <div class="hero__left">
+      <div class="hero__eyebrow">
+        <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><polygon points="5,0 10,10 0,10" fill="currentColor"/></svg>
+        Nova Coleção 2025
+      </div>
+
+      <h1 class="hero__title">
+        Forje Seu
+        <em>Melhor Corpo</em>
+      </h1>
+
+      <p class="hero__description">
+        Equipamentos de alta performance, suplementos clínicos e vestuário profissional para atletas que levam o treino a sério. Qualidade de academia em casa.
+      </p>
+
+      <div class="hero__cta">
+        <button class="btn btn--primary btn--lg" id="heroCta">
+          Explorar Produtos
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+        <button class="btn btn--outline btn--lg" id="heroPremiumCta">Assinar Premium</button>
+      </div>
+
+      <div class="hero__stats">
+        <div>
+          <div class="hero__stat-num" data-count="12000">0</div>
+          <div class="hero__stat-label">Atletas Ativos</div>
+        </div>
+        <div>
+          <div class="hero__stat-num" data-count="98" data-suffix="%">0%</div>
+          <div class="hero__stat-label">Satisfação</div>
+        </div>
+        <div>
+          <div class="hero__stat-num" data-count="500" data-suffix="+">0+</div>
+          <div class="hero__stat-label">Produtos</div>
+        </div>
+        <div>
+          <div class="hero__stat-num">5★</div>
+          <div class="hero__stat-label">Avaliação Média</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__right" style="animation: slideInRight 0.8s var(--ease-out) 0.2s both;">
+      <div class="hero__featured-card">
+        <div class="hero__featured-label">Produto em Destaque</div>
+        <div class="hero__featured-image" id="heroFeaturedImg"></div>
+        <div class="hero__featured-title">Barra Olímpica Pro 180cm</div>
+        <div style="font-size:.82rem;color:var(--iron-100);line-height:1.6;margin:.5rem 0 1rem;">
+          Aço temperado · Capacidade 320kg · Knurling duplo · Acabamento cromado
+        </div>
+        <div class="hero__featured-price">R$649 <span style="font-size:.9rem;color:var(--iron-200);text-decoration:line-through;font-family:var(--font-body);font-weight:400;">R$820</span></div>
+        <div style="margin-top:1.2rem;display:flex;gap:.75rem;">
+          <button class="btn btn--primary btn--sm" data-add-to-cart="3">Adicionar ao Carrinho</button>
+          <button class="btn btn--ghost btn--sm" data-open-product="3">Ver Detalhes</button>
+        </div>
+      </div>
+
+      <div class="hero__mini-cards">
+        <div class="hero__mini-card" data-scroll-to="productsSection">
+          <div class="hero__mini-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="8" width="4" height="8" rx="1"/><rect x="18" y="8" width="4" height="8" rx="1"/><line x1="6" y1="12" x2="18" y2="12" stroke-width="3"/></svg>
+          </div>
+          <div class="hero__mini-card-title">Halteres</div>
+          <div class="hero__mini-card-sub">2 produtos</div>
+        </div>
+        <div class="hero__mini-card" data-scroll-to="productsSection" data-filter-cat="suplementos">
+          <div class="hero__mini-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="2" width="8" height="20" rx="3"/><path d="M8 8h8"/></svg>
+          </div>
+          <div class="hero__mini-card-title">Suplementos</div>
+          <div class="hero__mini-card-sub">7 produtos</div>
+        </div>
+        <div class="hero__mini-card" data-scroll-to="productsSection" data-filter-cat="acessorios">
+          <div class="hero__mini-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+          </div>
+          <div class="hero__mini-card-title">Acessórios</div>
+          <div class="hero__mini-card-sub">4 produtos</div>
+        </div>
+        <div class="hero__mini-card" data-scroll-to="premiumSection">
+          <div class="hero__mini-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="12,2 15,9 22,9 16,14 18,21 12,17 6,21 8,14 2,9 9,9"/></svg>
+          </div>
+          <div class="hero__mini-card-title">Premium</div>
+          <div class="hero__mini-card-sub">A partir de R$29/mês</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TRUST BAR ===================== -->
+<div class="trust-bar" role="complementary" aria-label="Diferenciais">
+  <div class="trust-bar__inner">
+    <div class="trust-item">
+      <div class="trust-item__icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+      </div>
+      <div>
+        <div class="trust-item__title">Frete Grátis</div>
+        <div class="trust-item__desc">Em pedidos acima de R$399</div>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-item__icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </div>
+      <div>
+        <div class="trust-item__title">Compra Segura</div>
+        <div class="trust-item__desc">Pagamento 100% protegido</div>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-item__icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.51"/></svg>
+      </div>
+      <div>
+        <div class="trust-item__title">30 Dias Devolução</div>
+        <div class="trust-item__desc">Sem burocracia, sem custo</div>
+      </div>
+    </div>
+    <div class="trust-item">
+      <div class="trust-item__icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div>
+        <div class="trust-item__title">Qualidade Garantida</div>
+        <div class="trust-item__desc">Produtos testados e certificados</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== CATEGORIES STRIP ===================== -->
+<div class="categories-strip" role="navigation" aria-label="Categorias de produtos">
+  <div class="categories-strip__inner" id="categoriesStrip"></div>
+</div>
+
+<!-- ===================== PRODUCTS ===================== -->
+<section class="products-section section" id="productsSection" aria-label="Produtos">
+  <div class="container">
+    <div class="section-header" data-animate>
+      <div>
+        <div class="section-header__eyebrow">Catálogo</div>
+        <h2 class="section-header__title">Nossos <span>Produtos</span></h2>
+      </div>
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <div class="sort-select-wrap">
+          <select id="sortSelect" class="sort-select" aria-label="Ordenar produtos">
+            <option value="default">Ordenar por</option>
+            <option value="price-asc">Menor preço</option>
+            <option value="price-desc">Maior preço</option>
+            <option value="rating">Melhor avaliados</option>
+            <option value="reviews">Mais avaliados</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-chips" role="group" aria-label="Filtrar por categoria">
+      <button class="chip active" data-cat="all">Todos</button>
+      <button class="chip" data-cat="halteres">Halteres</button>
+      <button class="chip" data-cat="barras">Barras</button>
+      <button class="chip" data-cat="suplementos">Suplementos</button>
+      <button class="chip" data-cat="acessorios">Acessórios</button>
+      <button class="chip" data-cat="vestuario">Vestuário</button>
+    </div>
+
+    <div class="products-grid" id="productsGrid" role="list" aria-label="Lista de produtos"></div>
+
+    <div style="text-align:center;margin-top:3rem;">
+      <button class="btn btn--outline" id="loadMoreBtn" style="display:none;">
+        Carregar Mais Produtos
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FEATURED BANNER ===================== -->
+<div id="featuredSection" style="background:var(--iron-900);">
+  <div class="featured-banner__inner" style="max-width:var(--max-width);margin:0 auto;padding:var(--space-20) var(--space-8);display:grid;grid-template-columns:1fr 1fr;gap:var(--space-16);align-items:center;position:relative;">
+    <div data-animate>
+      <div class="featured-banner__tag">Lançamento Exclusivo</div>
+      <h2 class="featured-banner__title">
+        Kit Home Gym
+        <em>Completo</em>
+      </h2>
+      <p class="featured-banner__description">
+        Tudo que você precisa para montar sua academia em casa. Barra olímpica, anilhas, kettlebell e acessórios premium em um único kit. Frete grátis incluso.
+      </p>
+      <div class="featured-banner__cta">
+        <button class="btn btn--primary">Conhecer o Kit</button>
+        <button class="btn btn--ghost">Saiba Mais</button>
+      </div>
+      <div style="margin-top:2rem;padding-top:1.5rem;border-top:var(--border-subtle);display:flex;gap:2rem;">
+        <div>
+          <div style="font-family:var(--font-display);font-size:1.5rem;font-weight:700;color:var(--cream-100);">R$1.299</div>
+          <div style="font-size:.75rem;color:var(--iron-100);margin-top:2px;">Kit completo · Economize R$420</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:.5rem;font-size:.78rem;color:var(--iron-100);">
+          <span style="color:var(--gold-500);font-size:1rem;">★★★★★</span>
+          4.9 · 128 avaliações
+        </div>
+      </div>
+    </div>
+
+    <div class="featured-banner__product" data-animate data-delay="150">
+      <div class="featured-banner__product-img" id="featuredKitImg" style="overflow:hidden;position:relative;"></div>
+      <button class="btn btn--primary btn--full" style="margin-top:1rem;">Adicionar ao Carrinho</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PREMIUM ===================== -->
+<section class="premium-section" id="premiumSection" aria-label="Plano Premium">
+  <div class="premium-section__inner">
+    <div class="premium-section__header" data-animate>
+      <div class="premium-section__eyebrow">IRONWAY PREMIUM</div>
+      <h2 class="premium-section__title">
+        Acesso <em>Total</em> ao<br>Universo Forge
+      </h2>
+      <p class="premium-section__subtitle">
+        Desbloqueie benefícios exclusivos, descontos permanentes e conteúdo profissional reservado apenas para membros Premium.
+      </p>
+    </div>
+
+    <div class="premium-section__body">
+      <div class="premium-perks" id="premiumPerks"></div>
+      <div class="premium-plans" id="premiumPlans"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section class="testimonials-section section" id="testimonialsSection" aria-label="Avaliações de clientes">
+  <div class="container">
+    <div class="section-header" data-animate>
+      <div>
+        <div class="section-header__eyebrow">Comunidade</div>
+        <h2 class="section-header__title">O que Nossos <span>Atletas</span> Dizem</h2>
+      </div>
+    </div>
+    <div class="testimonials-grid" id="testimonialsGrid"></div>
+  </div>
+</section>
+
+<!-- ===================== NEWSLETTER ===================== -->
+<div class="newsletter-section" aria-label="Newsletter">
+  <div class="newsletter-section__inner">
+    <div class="badge badge--ember" style="margin:0 auto var(--space-4);">Newsletter</div>
+    <h2 class="newsletter-section__title">Fique por Dentro das Novidades</h2>
+    <p class="newsletter-section__desc">
+      Receba lançamentos, ofertas exclusivas e dicas de treino direto no seu e-mail. Sem spam.
+    </p>
+    <form class="newsletter-form" id="newsletterForm" novalidate>
+      <input type="email" placeholder="seu@email.com.br" required aria-label="Seu e-mail" />
+      <button class="btn btn--primary" type="submit">Inscrever</button>
+    </form>
+    <p style="margin-top:var(--space-3);font-size:.72rem;color:var(--iron-200);">
+      Ao se inscrever você concorda com nossa Política de Privacidade. Cancele quando quiser.
+    </p>
+  </div>
+</div>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="footer" aria-label="Rodapé">
+  <div class="footer__inner">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__logo">IRON<span>WAY</span> FORGE</div>
+        <p class="footer__about">
+          Equipamentos e suplementos premium para atletas que levam o treino a sério. Qualidade de academia, entregue na sua porta.
+        </p>
+        <div class="footer__social">
+          <a class="footer__social-link" href="#" aria-label="Instagram">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+          </a>
+          <a class="footer__social-link" href="#" aria-label="YouTube">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 0 0 1.46 6.42 29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58 2.78 2.78 0 0 0 1.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer__col-title">Loja</div>
+        <nav class="footer__links">
+          <a class="footer__link" href="#">Halteres e Anilhas</a>
+          <a class="footer__link" href="#">Barras e Suportes</a>
+          <a class="footer__link" href="#">Suplementos</a>
+          <a class="footer__link" href="#">Vestuário</a>
+          <a class="footer__link" href="#">Acessórios</a>
+          <a class="footer__link" href="#">Kits e Combos</a>
+        </nav>
+      </div>
+
+      <div>
+        <div class="footer__col-title">Empresa</div>
+        <nav class="footer__links">
+          <a class="footer__link" href="#">Sobre Nós</a>
+          <a class="footer__link" href="#">Blog & Treinos</a>
+          <a class="footer__link" href="#">Atletas Parceiros</a>
+          <a class="footer__link" href="#">Afiliados</a>
+          <a class="footer__link" href="#">Trabalhe Conosco</a>
+        </nav>
+      </div>
+
+      <div>
+        <div class="footer__col-title">Suporte</div>
+        <nav class="footer__links">
+          <a class="footer__link" href="#">Central de Ajuda</a>
+          <a class="footer__link" href="#">Rastrear Pedido</a>
+          <a class="footer__link" href="#">Trocas e Devoluções</a>
+          <a class="footer__link" href="#">Política de Privacidade</a>
+          <a class="footer__link" href="#">Termos de Uso</a>
+          <a class="footer__link" data-scroll-to="premiumSection" style="color:var(--gold-500);cursor:pointer;">Premium</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="footer__copyright">
+        &copy; 2025 IronWay Forge Ltda. · CNPJ 00.000.000/0001-00 · Todos os direitos reservados.
+      </div>
+      <div class="footer__payments">
+        <div class="footer__payment-badge">VISA</div>
+        <div class="footer__payment-badge">MASTER</div>
+        <div class="footer__payment-badge">PIX</div>
+        <div class="footer__payment-badge">BOLETO</div>
+        <div class="footer__payment-badge">AMEX</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== CART DRAWER ===================== -->
+<div class="cart-drawer__overlay" id="cartOverlay" data-cart-close></div>
+<aside class="cart-drawer" id="cartDrawer" role="complementary" aria-label="Carrinho de compras">
+  <div class="cart-drawer__header">
+    <div class="cart-drawer__title">
+      Carrinho
+      <span class="cart-count-badge" style="display:none">0</span>
+    </div>
+    <button class="modal__close" data-cart-close aria-label="Fechar carrinho">&#x2715;</button>
+  </div>
+
+  <div class="cart-drawer__items" id="cartItems"></div>
+
+  <div class="cart-drawer__footer">
+    <div class="free-shipping-bar" id="freeShippingBar">
+      <div class="free-shipping-bar__text" id="freeShippingText">Faltam <strong id="freeShippingAmount">R$0,00</strong> para frete grátis!</div>
+      <div class="free-shipping-bar__track">
+        <div class="free-shipping-bar__fill" id="freeShippingFill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="cart-summary">
+      <div class="cart-summary__row">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">R$0,00</span>
+      </div>
+      <div class="cart-summary__row">
+        <span>Frete</span>
+        <span id="cartShipping">—</span>
+      </div>
+      <div class="cart-summary__total">
+        <span class="cart-summary__total-label">Total</span>
+        <span class="cart-summary__total-value" id="cartTotal">R$0,00</span>
+      </div>
+    </div>
+    <button class="btn btn--primary btn--full btn--lg" style="margin-bottom:.75rem;">
+      Finalizar Compra
+    </button>
+    <button class="btn btn--ghost btn--full btn--sm" data-cart-close>
+      Continuar Comprando
+    </button>
+  </div>
+</aside>
+
+<!-- ===================== PRODUCT MODAL ===================== -->
+<div class="product-modal__overlay" id="productModalOverlay"></div>
+<div class="product-modal" id="productModal" role="dialog" aria-modal="true" aria-label="Detalhes do produto">
+  <button class="product-modal__close" id="productModalClose" aria-label="Fechar">&#x2715;</button>
+  <div class="product-modal__inner" id="productModalInner"></div>
+</div>
+
+<!-- ===================== ADMIN PANEL ===================== -->
+<div class="admin-overlay" id="adminOverlay"></div>
+<aside class="admin-panel" id="adminPanel" role="dialog" aria-label="Painel Administrativo">
+  <div class="admin-panel__header">
+    <div class="admin-panel__title">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+      Painel Admin
+    </div>
+    <button class="admin-panel__close" id="adminClose" aria-label="Fechar painel">&#x2715;</button>
+  </div>
+
+  <div class="admin-panel__tabs">
+    <button class="admin-tab active" data-tab="add">Adicionar Produto</button>
+    <button class="admin-tab" data-tab="manage">Gerenciar Produtos</button>
+  </div>
+
+  <!-- ADD PRODUCT TAB -->
+  <div class="admin-tab-content active" id="tabAdd">
+    <div class="admin-form">
+      <div class="admin-form__group">
+        <label class="admin-form__label">Nome do Produto *</label>
+        <input class="admin-form__input" id="adminName" type="text" placeholder="Ex: Halter Emborrachado 15kg" />
+      </div>
+      <div class="admin-form__row">
+        <div class="admin-form__group">
+          <label class="admin-form__label">Preço (R$) *</label>
+          <input class="admin-form__input" id="adminPrice" type="number" placeholder="199" min="0" />
+        </div>
+        <div class="admin-form__group">
+          <label class="admin-form__label">Preço Antigo (R$)</label>
+          <input class="admin-form__input" id="adminOldPrice" type="number" placeholder="249" min="0" />
+        </div>
+      </div>
+      <div class="admin-form__group">
+        <label class="admin-form__label">Categoria *</label>
+        <select class="admin-form__input" id="adminCategory">
+          <option value="">Selecione...</option>
+          <option value="halteres">Halteres</option>
+          <option value="barras">Barras</option>
+          <option value="suplementos">Suplementos</option>
+          <option value="acessorios">Acessórios</option>
+          <option value="vestuario">Vestuário</option>
+        </select>
+      </div>
+      <div class="admin-form__row">
+        <div class="admin-form__group">
+          <label class="admin-form__label">Badge</label>
+          <select class="admin-form__input" id="adminBadge">
+            <option value="">Nenhum</option>
+            <option value="NOVO">NOVO</option>
+            <option value="SALE">SALE</option>
+            <option value="TOP">TOP</option>
+          </select>
+        </div>
+        <div class="admin-form__group">
+          <label class="admin-form__label">Avaliação (0–5)</label>
+          <input class="admin-form__input" id="adminRating" type="number" placeholder="4.8" min="0" max="5" step="0.1" />
+        </div>
+      </div>
+      <div class="admin-form__group">
+        <label class="admin-form__label">Imagem do Produto</label>
+        <div class="admin-img-upload" id="adminImgArea">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Clique para enviar ou cole uma URL</span>
+          <input type="file" id="adminImgFile" accept="image/*" style="display:none" />
+        </div>
+        <input class="admin-form__input" id="adminImgUrl" type="url" placeholder="https://..." style="margin-top:.5rem;" />
+        <div class="admin-img-preview" id="adminImgPreview" style="display:none;"></div>
+      </div>
+      <div class="admin-form__group">
+        <label class="admin-form__label">Descrição Curta *</label>
+        <textarea class="admin-form__input admin-form__textarea" id="adminDesc" placeholder="Descreva o produto em 1–2 linhas..."></textarea>
+      </div>
+      <div class="admin-form__group">
+        <label class="admin-form__label">Especificações (uma por linha)</label>
+        <textarea class="admin-form__input admin-form__textarea" id="adminSpecs" placeholder="Material: Ferro fundido&#10;Peso: 15kg&#10;Garantia: 1 ano"></textarea>
+      </div>
+      <button class="btn btn--primary btn--full" id="adminSaveBtn">Salvar Produto</button>
+    </div>
+  </div>
+
+  <!-- MANAGE PRODUCTS TAB -->
+  <div class="admin-tab-content" id="tabManage">
+    <div class="admin-manage-list" id="adminManageList"></div>
+  </div>
+</aside>
+
+<!-- ===================== SIGNUP / CHECKOUT MODAL ===================== -->
+<div class="iw-modal-overlay" id="signupOverlay" role="dialog" aria-modal="true" aria-label="Criar conta e assinar Premium">
+  <div class="iw-modal" id="signupModal">
+    <button class="iw-modal__close" id="signupClose" aria-label="Fechar">&#x2715;</button>
+
+    <!-- STEP 1: Choose plan -->
+    <div class="iw-modal__step" id="signupStep1">
+      <div class="iw-modal__header">
+        <div class="iw-modal__eyebrow">IRONWAY PREMIUM</div>
+        <h3 class="iw-modal__title">Escolha seu Plano</h3>
+        <p class="iw-modal__subtitle">Descontos exclusivos, frete prioritário e conteúdo profissional.</p>
+      </div>
+      <div class="iw-plan-toggle" id="planToggleArea">
+        <div class="iw-plan-opt iw-plan-opt--featured" data-plan="annual" id="planOptAnnual">
+          <div class="iw-plan-opt__badge">Mais Popular — Economize R$240</div>
+          <div class="iw-plan-opt__name">Anual</div>
+          <div class="iw-plan-opt__price">R$29<span>/mês</span></div>
+          <div class="iw-plan-opt__total">R$349 cobrado anualmente</div>
+        </div>
+        <div class="iw-plan-opt" data-plan="monthly" id="planOptMonthly">
+          <div class="iw-plan-opt__name">Mensal</div>
+          <div class="iw-plan-opt__price">R$49<span>/mês</span></div>
+          <div class="iw-plan-opt__total">Sem compromisso anual</div>
+        </div>
+      </div>
+      <button class="btn btn--gold btn--full btn--lg" id="signupStep1Next">Continuar <span style="font-size:.85em">→</span></button>
+      <p class="iw-modal__fine">Pagamento seguro · Cancele a qualquer hora · Sem taxas ocultas</p>
+    </div>
+
+    <!-- STEP 2: Create account -->
+    <div class="iw-modal__step" id="signupStep2" style="display:none;">
+      <div class="iw-modal__header">
+        <div class="iw-modal__eyebrow" id="signupPlanLabel">Plano Anual — R$349/ano</div>
+        <h3 class="iw-modal__title">Criar sua Conta</h3>
+      </div>
+      <div class="iw-form">
+        <div class="iw-form__group">
+          <label class="iw-form__label">Nome completo *</label>
+          <input class="iw-form__input" id="signupName" type="text" placeholder="João da Silva" autocomplete="name" />
+        </div>
+        <div class="iw-form__group">
+          <label class="iw-form__label">E-mail *</label>
+          <input class="iw-form__input" id="signupEmail" type="email" placeholder="joao@email.com" autocomplete="email" />
+        </div>
+        <div class="iw-form__group">
+          <label class="iw-form__label">Senha *</label>
+          <input class="iw-form__input" id="signupPassword" type="password" placeholder="Mínimo 8 caracteres" autocomplete="new-password" />
+        </div>
+        <div class="iw-form__group">
+          <label class="iw-form__label">Confirmar senha *</label>
+          <input class="iw-form__input" id="signupPasswordConfirm" type="password" placeholder="Repita a senha" autocomplete="new-password" />
+        </div>
+        <div class="iw-form__error" id="signupError" style="display:none;"></div>
+        <button class="btn btn--primary btn--full btn--lg" id="signupStep2Next">Continuar para Pagamento <span style="font-size:.85em">→</span></button>
+        <button class="btn btn--ghost btn--full" id="signupStep2Back" style="margin-top:.5rem;">← Voltar</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Payment -->
+    <div class="iw-modal__step" id="signupStep3" style="display:none;">
+      <div class="iw-modal__header">
+        <div class="iw-modal__eyebrow" id="signupPlanLabel3">Plano Anual — R$349/ano</div>
+        <h3 class="iw-modal__title">Dados de Pagamento</h3>
+      </div>
+      <div class="iw-payment-methods">
+        <button class="iw-pay-btn active" data-method="credit" id="payCredit">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+          Cartão
+        </button>
+        <button class="iw-pay-btn" data-method="pix" id="payPix">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7v10l10 5 10-5V7z" opacity=".3"/><path d="M12 2L2 7l10 5 10-5z"/></svg>
+          Pix
+        </button>
+        <button class="iw-pay-btn" data-method="boleto" id="payBoleto">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="1"/><path d="M6 9v6M9 9v6M12 9v6M15 9v6M18 9v6"/></svg>
+          Boleto
+        </button>
+      </div>
+
+      <!-- Credit card form -->
+      <div class="iw-form" id="formCredit">
+        <div class="iw-form__group">
+          <label class="iw-form__label">Número do cartão *</label>
+          <input class="iw-form__input" id="cardNumber" type="text" placeholder="0000 0000 0000 0000" maxlength="19" autocomplete="cc-number" inputmode="numeric" />
+        </div>
+        <div class="iw-form__row">
+          <div class="iw-form__group">
+            <label class="iw-form__label">Validade *</label>
+            <input class="iw-form__input" id="cardExpiry" type="text" placeholder="MM/AA" maxlength="5" autocomplete="cc-exp" inputmode="numeric" />
+          </div>
+          <div class="iw-form__group">
+            <label class="iw-form__label">CVV *</label>
+            <input class="iw-form__input" id="cardCvv" type="text" placeholder="123" maxlength="4" autocomplete="cc-csc" inputmode="numeric" />
+          </div>
+        </div>
+        <div class="iw-form__group">
+          <label class="iw-form__label">Nome no cartão *</label>
+          <input class="iw-form__input" id="cardName" type="text" placeholder="JOÃO DA SILVA" autocomplete="cc-name" />
+        </div>
+      </div>
+
+      <!-- Pix form -->
+      <div class="iw-form" id="formPix" style="display:none;">
+        <div class="iw-pix-box">
+          <div class="iw-pix-box__qr">
+            <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="80" height="80" rx="8" fill="var(--iron-700)"/>
+              <rect x="10" y="10" width="26" height="26" rx="2" fill="none" stroke="var(--gold-400)" stroke-width="3"/>
+              <rect x="17" y="17" width="12" height="12" fill="var(--gold-400)"/>
+              <rect x="44" y="10" width="26" height="26" rx="2" fill="none" stroke="var(--gold-400)" stroke-width="3"/>
+              <rect x="51" y="17" width="12" height="12" fill="var(--gold-400)"/>
+              <rect x="10" y="44" width="26" height="26" rx="2" fill="none" stroke="var(--gold-400)" stroke-width="3"/>
+              <rect x="17" y="51" width="12" height="12" fill="var(--gold-400)"/>
+              <rect x="44" y="44" width="8" height="8" fill="var(--gold-400)"/>
+              <rect x="56" y="44" width="8" height="8" fill="var(--gold-400)"/>
+              <rect x="44" y="56" width="8" height="8" fill="var(--gold-400)"/>
+              <rect x="56" y="56" width="8" height="8" fill="var(--gold-400)"/>
+            </svg>
+          </div>
+          <p class="iw-pix-box__label">QR Code de demonstração</p>
+          <p class="iw-pix-box__key">Chave Pix: <strong>ironway@forge.com.br</strong></p>
+          <p class="iw-pix-box__info">Após o pagamento, seu acesso é liberado em até 5 minutos.</p>
+        </div>
+      </div>
+
+      <!-- Boleto form -->
+      <div class="iw-form" id="formBoleto" style="display:none;">
+        <div class="iw-boleto-box">
+          <svg width="100%" height="40" viewBox="0 0 300 40" xmlns="http://www.w3.org/2000/svg">
+            <rect width="300" height="40" fill="var(--iron-700)" rx="4"/>
+            <!-- barcode lines pattern -->
+            <g fill="var(--cream-100)">
+              <rect x="10" y="6" width="2" height="28"/><rect x="14" y="6" width="4" height="28"/><rect x="20" y="6" width="2" height="28"/>
+              <rect x="24" y="6" width="3" height="28"/><rect x="29" y="6" width="2" height="28"/><rect x="33" y="6" width="5" height="28"/>
+              <rect x="40" y="6" width="2" height="28"/><rect x="44" y="6" width="3" height="28"/><rect x="49" y="6" width="2" height="28"/>
+              <rect x="53" y="6" width="4" height="28"/><rect x="59" y="6" width="2" height="28"/><rect x="63" y="6" width="2" height="28"/>
+              <rect x="67" y="6" width="5" height="28"/><rect x="74" y="6" width="2" height="28"/><rect x="78" y="6" width="3" height="28"/>
+              <rect x="83" y="6" width="2" height="28"/><rect x="87" y="6" width="4" height="28"/><rect x="93" y="6" width="2" height="28"/>
+              <rect x="97" y="6" width="3" height="28"/><rect x="102" y="6" width="2" height="28"/><rect x="106" y="6" width="5" height="28"/>
+              <rect x="113" y="6" width="2" height="28"/><rect x="117" y="6" width="3" height="28"/><rect x="122" y="6" width="2" height="28"/>
+              <rect x="126" y="6" width="4" height="28"/><rect x="132" y="6" width="2" height="28"/><rect x="136" y="6" width="2" height="28"/>
+              <rect x="140" y="6" width="5" height="28"/><rect x="147" y="6" width="2" height="28"/><rect x="151" y="6" width="3" height="28"/>
+              <rect x="156" y="6" width="2" height="28"/><rect x="160" y="6" width="4" height="28"/><rect x="166" y="6" width="2" height="28"/>
+              <rect x="170" y="6" width="3" height="28"/><rect x="175" y="6" width="2" height="28"/><rect x="179" y="6" width="5" height="28"/>
+              <rect x="186" y="6" width="2" height="28"/><rect x="190" y="6" width="3" height="28"/><rect x="195" y="6" width="2" height="28"/>
+              <rect x="199" y="6" width="4" height="28"/><rect x="205" y="6" width="2" height="28"/><rect x="209" y="6" width="2" height="28"/>
+              <rect x="213" y="6" width="5" height="28"/><rect x="220" y="6" width="2" height="28"/><rect x="224" y="6" width="3" height="28"/>
+              <rect x="229" y="6" width="2" height="28"/><rect x="233" y="6" width="4" height="28"/><rect x="239" y="6" width="2" height="28"/>
+              <rect x="243" y="6" width="3" height="28"/><rect x="248" y="6" width="2" height="28"/><rect x="252" y="6" width="5" height="28"/>
+              <rect x="259" y="6" width="2" height="28"/><rect x="263" y="6" width="3" height="28"/><rect x="268" y="6" width="4" height="28"/>
+              <rect x="274" y="6" width="2" height="28"/><rect x="278" y="6" width="4" height="28"/><rect x="284" y="6" width="2" height="28"/>
+              <rect x="288" y="6" width="2" height="28"/>
+            </g>
+          </svg>
+          <p class="iw-boleto-box__code">34191.09008 00000.000000 00000.000000 1 00000000000000</p>
+          <p class="iw-boleto-box__info">Vencimento em 3 dias úteis. Após compensação, acesso liberado em até 2 dias úteis.</p>
+        </div>
+      </div>
+
+      <div class="iw-form__error" id="paymentError" style="display:none;"></div>
+      <button class="btn btn--gold btn--full btn--lg" id="signupStep3Submit" style="margin-top:1rem;">Confirmar Assinatura</button>
+      <button class="btn btn--ghost btn--full" id="signupStep3Back" style="margin-top:.5rem;">← Voltar</button>
+    </div>
+
+    <!-- STEP 4: Success -->
+    <div class="iw-modal__step" id="signupStep4" style="display:none;">
+      <div class="iw-success">
+        <div class="iw-success__icon">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--gold-400)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        </div>
+        <h3 class="iw-success__title">Bem-vindo à Ironway Premium!</h3>
+        <p class="iw-success__msg">Sua conta foi criada com sucesso. Você agora tem acesso a todos os benefícios exclusivos do plano <strong id="successPlanName">Anual</strong>.</p>
+        <div class="iw-success__perks">
+          <div>✦ Desconto permanente de 15% em todos os produtos</div>
+          <div>✦ Frete grátis e prioritário em todos os pedidos</div>
+          <div>✦ Acesso antecipado a lançamentos</div>
+          <div>✦ Suporte premium 24h</div>
+        </div>
+        <button class="btn btn--gold btn--full btn--lg" id="signupDone">Começar a Comprar</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== ACCOUNT MODAL ===================== -->
+<div class="iw-modal-overlay" id="accountOverlay" role="dialog" aria-modal="true" aria-label="Minha Conta">
+  <div class="iw-modal iw-modal--account">
+    <button class="iw-modal__close" id="accountClose" aria-label="Fechar">&#x2715;</button>
+
+    <!-- Login view -->
+    <div id="accountViewLogin">
+      <div class="iw-modal__header">
+        <div class="iw-modal__eyebrow">IRONWAY FORGE</div>
+        <h3 class="iw-modal__title">Acessar Minha Conta</h3>
+      </div>
+      <div class="iw-form">
+        <div class="iw-form__group">
+          <label class="iw-form__label">E-mail</label>
+          <input class="iw-form__input" id="loginEmail" type="email" placeholder="seu@email.com" autocomplete="email" />
+        </div>
+        <div class="iw-form__group">
+          <label class="iw-form__label">Senha</label>
+          <input class="iw-form__input" id="loginPassword" type="password" placeholder="Sua senha" autocomplete="current-password" />
+        </div>
+        <div class="iw-form__error" id="loginError" style="display:none;"></div>
+        <button class="btn btn--primary btn--full btn--lg" id="loginSubmit" style="margin-top:.25rem;">Entrar</button>
+        <div class="iw-modal__divider"><span>ou</span></div>
+        <button class="btn btn--gold btn--full" id="loginToSignup">Criar Conta Premium</button>
+        <p class="iw-modal__fine" style="margin-top:.75rem;text-align:center;">
+          <a href="#" class="iw-link" id="loginForgotPw">Esqueci minha senha</a>
+        </p>
+      </div>
+    </div>
+
+    <!-- Logged-in view -->
+    <div id="accountViewLoggedIn" style="display:none;">
+      <div class="iw-modal__header">
+        <div class="iw-modal__eyebrow">BEM-VINDO DE VOLTA</div>
+        <h3 class="iw-modal__title" id="accountWelcomeName">Olá, Atleta!</h3>
+        <div class="iw-account-badge" id="accountPlanBadge">Membro Free</div>
+      </div>
+      <div class="iw-account-menu">
+        <button class="iw-account-item" id="accUpgrade" style="display:none;">
+          <span class="iw-account-item__icon">⚡</span>
+          <div><div class="iw-account-item__title">Fazer Upgrade para Premium</div><div class="iw-account-item__sub">Desbloqueie descontos e frete grátis</div></div>
+        </button>
+        <button class="iw-account-item">
+          <span class="iw-account-item__icon">📦</span>
+          <div><div class="iw-account-item__title">Meus Pedidos</div><div class="iw-account-item__sub">Acompanhe suas compras</div></div>
+        </button>
+        <button class="iw-account-item">
+          <span class="iw-account-item__icon">❤️</span>
+          <div><div class="iw-account-item__title">Lista de Desejos</div><div class="iw-account-item__sub">Produtos salvos</div></div>
+        </button>
+        <button class="iw-account-item">
+          <span class="iw-account-item__icon">📍</span>
+          <div><div class="iw-account-item__title">Endereços</div><div class="iw-account-item__sub">Gerenciar endereços de entrega</div></div>
+        </button>
+        <button class="iw-account-item" id="accountLogout">
+          <span class="iw-account-item__icon">🚪</span>
+          <div><div class="iw-account-item__title">Sair</div></div>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN MODAL -->
+<div class="admin-login-overlay" id="adminLoginOverlay">
+  <div class="admin-login-modal">
+    <div class="admin-login-modal__title">Acesso Administrativo</div>
+    <div class="admin-form__group">
+      <label class="admin-form__label">Senha</label>
+      <input class="admin-form__input" id="adminPasswordInput" type="password" placeholder="Digite a senha admin" />
+    </div>
+    <div style="display:flex;gap:.75rem;margin-top:1rem;">
+      <button class="btn btn--primary btn--full" id="adminLoginSubmit">Entrar</button>
+      <button class="btn btn--ghost btn--full" id="adminLoginCancel">Cancelar</button>
+    </div>
+    <div class="admin-login-error" id="adminLoginError" style="display:none;">Senha incorreta.</div>
+  </div>
+</div>
+
+<!-- ===================== TOAST ===================== -->
+<div class="toast" id="toast" role="alert" aria-live="polite">
+  <span class="toast__icon" id="toastIcon">&#x2713;</span>
+  <div class="toast__text" id="toastText"></div>
+</div>
+
+<script src="js/products.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/main.js"></script>
+<script src="js/improvements.js"></script>
+<script src="js/modals.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

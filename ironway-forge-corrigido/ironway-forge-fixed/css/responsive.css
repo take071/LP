@@ -1,0 +1,212 @@
+/* ============================================
+   IRONWAY FORGE — Responsive
+   ============================================ */
+
+/* === TABLET (≤ 1024px) === */
+@media (max-width: 1024px) {
+  :root {
+    --section-padding: 4rem 1.5rem;
+  }
+
+  .container,
+  .container--narrow {
+    padding: 0 var(--space-6);
+  }
+
+  .hero__content {
+    grid-template-columns: 1fr;
+    gap: var(--space-10);
+    padding: var(--space-16) var(--space-6);
+  }
+
+  .hero__right { order: -1; }
+
+  .hero__mini-cards {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .hero__title { font-size: 3rem; }
+
+  .products-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .featured-banner__inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .featured-banner__product { order: -1; }
+
+  .categories-strip__inner {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+  }
+
+  .trust-bar__inner {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+  }
+
+  .premium-section__body {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .premium-plans {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  .testimonials-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* === MOBILE (≤ 768px) === */
+@media (max-width: 768px) {
+  :root {
+    --nav-height: 60px;
+    --section-padding: 3rem 1.25rem;
+  }
+
+  /* Nav */
+  .nav__links { display: none; }
+  .nav__hamburger { display: flex; }
+  .nav__inner { padding: 0 var(--space-5); }
+
+  /* Hero */
+  .hero {
+    min-height: auto;
+    padding-bottom: var(--space-8);
+  }
+
+  .hero__content {
+    padding: var(--space-12) var(--space-5);
+  }
+
+  .hero__title { font-size: clamp(2rem, 8vw, 3rem); }
+
+  .hero__mini-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero__stats { gap: var(--space-6); }
+
+  .hero__cta {
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .hero__cta .btn { width: 100%; justify-content: center; }
+
+  /* Categories */
+  .categories-strip__inner {
+    grid-template-columns: repeat(3, 1fr);
+    overflow-x: auto;
+  }
+
+  .category-item {
+    min-width: 80px;
+  }
+
+  /* Products */
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  /* Section header */
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+
+  /* Featured */
+  .featured-banner { padding: var(--space-12) var(--space-5); }
+
+  /* Premium */
+  .premium-section { padding: var(--space-12) var(--space-5); }
+  .premium-section__body { grid-template-columns: 1fr; }
+
+  /* Trust */
+  .trust-bar__inner { grid-template-columns: repeat(2, 1fr); }
+
+  /* Testimonials */
+  .testimonials-grid { grid-template-columns: 1fr; }
+
+  /* Newsletter */
+  .newsletter-form {
+    flex-direction: column;
+  }
+
+  .newsletter-form .btn { width: 100%; }
+
+  /* Footer */
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Cart drawer */
+  .cart-drawer { width: 100vw; }
+
+  /* Toast */
+  .toast {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1.5rem;
+    max-width: none;
+  }
+
+  /* Filter chips */
+  .filter-chips {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: var(--space-2);
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .chip { white-space: nowrap; flex-shrink: 0; }
+}
+
+/* === SMALL MOBILE (≤ 480px) === */
+@media (max-width: 480px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+
+  .hero__featured-card { display: none; }
+
+  .hero__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+  }
+
+  .hero__stat-num { font-size: 1.4rem; }
+
+  .trust-bar__inner { grid-template-columns: 1fr; }
+
+  .categories-strip__inner {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* === PRINT === */
+@media print {
+  .nav, .cart-drawer, .toast, .announcement-bar { display: none; }
+  body { background: white; color: black; }
+}

@@ -1,0 +1,92 @@
+/* ============================================
+   IRONWAY FORGE — Design Tokens
+   ============================================ */
+
+:root {
+  /* === COLORS === */
+  --iron-900: #0e0e0e;
+  --iron-800: #141414;
+  --iron-700: #1a1a1a;
+  --iron-600: #222222;
+  --iron-500: #2c2c2c;
+  --iron-400: #3a3a3a;
+  --iron-300: #555555;
+  --iron-200: #7a7a7a;
+  --iron-100: #a0a0a0;
+  --iron-50:  #c8c8c8;
+
+  --ember-700: #7a2a0a;
+  --ember-600: #9e3512;
+  --ember-500: #c9501e;
+  --ember-400: #e0622e;
+  --ember-300: #f07050;
+  --ember-glow: rgba(201, 80, 30, 0.18);
+
+  --gold-700: #7a5800;
+  --gold-600: #a37200;
+  --gold-500: #d4a017;
+  --gold-400: #e8b830;
+  --gold-300: #f5cc5a;
+  --gold-glow: rgba(212, 160, 23, 0.15);
+
+  --cream-100: #f5f3ef;
+  --cream-200: #ede9e0;
+  --cream-300: #d8d2c4;
+  --cream-400: #b8b0a0;
+
+  --success: #2a8a4e;
+  --danger:  #c9251e;
+  --info:    #1a6aab;
+
+  /* === TYPOGRAPHY === */
+  --font-display: 'Oswald', 'Impact', sans-serif;
+  --font-body: 'Inter', 'Helvetica Neue', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+  /* === SPACING === */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* === LAYOUT === */
+  --max-width: 1280px;
+  --nav-height: 72px;
+  --section-padding: 5rem 2rem;
+  --border-radius-sm: 2px;
+  --border-radius-md: 4px;
+  --border-radius-lg: 8px;
+
+  /* === BORDERS === */
+  --border-subtle: 1px solid rgba(255,255,255,0.06);
+  --border-normal: 1px solid rgba(255,255,255,0.12);
+  --border-strong: 1px solid rgba(255,255,255,0.22);
+  --border-ember: 1px solid var(--ember-500);
+  --border-gold: 1px solid var(--gold-500);
+
+  /* === SHADOWS === */
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.5);
+  --shadow-ember: 0 0 32px rgba(201,80,30,0.25);
+  --shadow-gold: 0 0 32px rgba(212,160,23,0.2);
+
+  /* === TRANSITIONS === */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 450ms;
+
+  /* === Z-INDEX === */
+  --z-nav: 1000;
+  --z-modal: 1100;
+  --z-toast: 1200;
+  --z-cart: 1050;
+}
